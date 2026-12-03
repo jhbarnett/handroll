@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Bookmarks</title>
+  <link rel="stylesheet" href="/_handroll/base.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="titlebar">
+      <h1>Bookmarks</h1>
+      <span id="count" class="count"></span>
+    </div>
+    <p id="status" class="status" hidden></p>
+    <p id="update" class="update" hidden><button id="reload" type="button">New version ready. Tap to reload</button></p>
+  </header>
+  <div class="bar">
+    <div class="searchbox">
+      <label for="search" class="visually-hidden">Search bookmarks</label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search" type="search" placeholder="Search titles, sites, notes, tags" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="filters">
+      <div class="seg" role="radiogroup" aria-label="Show">
+        <input type="radio" name="show" id="show-all" value="all" checked><label for="show-all">All</label>
+        <input type="radio" name="show" id="show-unread" value="unread"><label for="show-unread">To read</label>
+        <input type="radio" name="show" id="show-read" value="read"><label for="show-read">Read</label>
+      </div>
+    </div>
+    <div id="tags" class="tags" role="group" aria-label="Filter by tag"></div>
+  </div>
+
+  <main>
+    <ul id="list" class="list" aria-live="polite"></ul>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <button id="add" class="fab" type="button" aria-label="Add a bookmark">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <ui-dialog id="editor">
+    <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+    <ui-dialog-content hidden>
+      <ui-dialog-title>Edit bookmark</ui-dialog-title>
+      <form id="edit-form" method="dialog">
+        <label for="f-url">Address</label>
+        <input id="f-url" name="url" required inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://">
+        <label for="f-title">Title</label>
+        <input id="f-title" name="title" placeholder="Leave empty to use the site name">
+        <label for="f-tags">Tags</label>
+        <input id="f-tags" name="tags" autocapitalize="off" placeholder="dev, reading">
+        <label for="f-note">Note</label>
+        <textarea id="f-note" name="note" rows="3"></textarea>
+        <label class="check"><input id="f-read" name="read" type="checkbox"> Read</label>
+        <div class="actions">
+          <button id="f-delete" class="danger" type="submit" value="delete" formnovalidate>Delete</button>
+          <span class="spacer"></span>
+          <ui-dialog-close><button type="button">Cancel</button></ui-dialog-close>
+          <button class="primary" type="submit" value="save">Save</button>
+        </div>
+      </form>
+    </ui-dialog-content>
+  </ui-dialog>
+
+  <ui-toast-region>
+    <template>
+      <ui-toast>
+        <ui-toast-title></ui-toast-title>
+        <ui-toast-action><button type="button"></button></ui-toast-action>
+      </ui-toast>
+    </template>
+  </ui-toast-region>
+</body>
+</html>

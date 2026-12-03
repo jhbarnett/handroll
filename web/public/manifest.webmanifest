@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "Handroll",
+  "short_name": "Handroll",
+  "description": "Your apps and the things you keep in them, with an agent that builds them.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#c23a2b",
+  "background_color": "#f2ede1",
+  "categories": ["productivity", "utilities"],
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "icons": [
+    { "src": "/brand/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/brand/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/app-icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" },
+    { "src": "/brand/app-icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/brand/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ask for an app", "short_name": "Ask", "url": "/", "icons": [{ "src": "/brand/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Explore ideas", "short_name": "Explore", "url": "/explore", "icons": [{ "src": "/brand/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Settings", "url": "/settings", "icons": [{ "src": "/brand/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "screenshots": [
+    { "src": "/brand/screenshots/narrow-apps.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Your apps, with an approval waiting for you" },
+    { "src": "/brand/screenshots/narrow-approval.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Approving an app your agent wants to create" },
+    { "src": "/brand/screenshots/wide-apps.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Your apps and the ask box on a wide screen" }
+  ]
+}

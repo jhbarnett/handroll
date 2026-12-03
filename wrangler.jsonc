@@ -1,0 +1,91 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // One Handroll on your own Cloudflare account. The top level is what gets deployed; "dev" at the end is for local runs.
+  "name": "handroll",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // global_fetch_strictly_public: a fetch to this zone goes through the front door like anyone's. The OAuth provider
+  // needs it to read an agent's client metadata document safely (src/mcp/routes.ts).
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  // The Worker sees every request first and routes by Host, so app hosts never get the super app's files.
+  "assets": {
+    "directory": "web/dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+
+  // The ids below are placeholders. The Deploy to Cloudflare button makes a database, a namespace and a bucket on
+  // your account and writes their real ids here, in your copy of this repository.
+  "d1_databases": [{ "binding": "DB", "database_name": "handroll-db", "database_id": "d495186c-2cc9-465d-8d87-935b10540d0b" }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "aa2ea1b7f9584786874020227cde31a4" }],
+  // App files, content-addressed: blobs/<sha-256>.
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "handroll-app-files","preview_bucket_name": "handroll-app-files" }],
+  // App scripts run in Dynamic Workers (Workers Paid plan). Local runs load them but do not enforce their limits.
+  "worker_loaders": [{ "binding": "LOADER" }],
+  // Workers AI for scripts with the `ai` grant. It has no local simulator: `pnpm dev` and `pnpm test` put a stub in its place.
+  "ai": { "binding": "AI" },
+  // Per-address brakes on the public endpoints that write (src/core/ratelimit.ts).
+  // RATE_AUTH: passkey challenges, 30 a minute. RATE_SIGNUP: OAuth client registration, 10 a minute.
+  // RATE_MCP is per connected agent, not per address: 600 MCP requests a minute, far above an agent at work.
+  "ratelimits": [
+    { "name": "RATE_AUTH", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "RATE_SIGNUP", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RATE_MCP", "namespace_id": "1003", "simple": { "limit": 600, "period": 60 } },
+    { "name": "RATE_WRITE", "namespace_id": "1004", "simple": { "limit": 120, "period": 60 } },
+    { "name": "RATE_JOIN", "namespace_id": "1005", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // The script tick: due schedules, and record events a lost waitUntil left undelivered.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // The one secret you choose, and the Deploy to Cloudflare button asks for it: a deploy fails until it is set on the
+  // Worker. The Worker has three more, which `pnpm run deploy` makes for a Worker that lacks them (scripts/deploy.mjs).
+  "secrets": { "required": ["SETUP_SECRET"] },
+  // YOUR DOMAIN. Handroll needs a domain on this Cloudflare account, because every app lives on its own subdomain.
+  // The Deploy to Cloudflare button asks for it. This is the only place it is written: the build routes the Worker on
+  // the domain and on every subdomain of it, and the super app, the passkey domain and the push contact all come from
+  // it (src/host.ts). Passkeys are tied to the domain: changing it later means enrolling again.
+  // While it says example.com the deploy has no routes and answers nothing. docs/deploy.md has every step.
+  // The other vars have defaults in vite.config.ts; to change one, name it here.
+  "vars": { "BASE_HOST": "jasonbot.net" },
+  "env": {
+    // Local only: `pnpm dev`, `pnpm test` and `pnpm migrate:local` select it. Never deployed.
+    // The OAuth provider accepts http on handroll.localhost only through patches/ (it exempts bare localhost).
+    "dev": {
+      "routes": [],
+      "d1_databases": [{ "binding": "DB", "database_name": "handroll-local", "database_id": "local" }],
+      "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "local" }],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "handroll-local-files" }],
+      "worker_loaders": [{ "binding": "LOADER" }],
+      "ai": { "binding": "AI" },
+      // The local Artifacts simulator (needs git 2.32 or later on PATH), so the tests about versions in git can run.
+      "artifacts": [{ "binding": "REPOS", "namespace": "handroll-dev", "remote": false }],
+      "ratelimits": [
+        { "name": "RATE_AUTH", "namespace_id": "1901", "simple": { "limit": 30, "period": 60 } },
+        { "name": "RATE_SIGNUP", "namespace_id": "1902", "simple": { "limit": 10, "period": 60 } },
+        { "name": "RATE_MCP", "namespace_id": "1903", "simple": { "limit": 600, "period": 60 } },
+        { "name": "RATE_WRITE", "namespace_id": "1904", "simple": { "limit": 120, "period": 60 } },
+        { "name": "RATE_JOIN", "namespace_id": "1905", "simple": { "limit": 5, "period": 60 } }
+      ],
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "secrets": { "required": ["SETUP_SECRET", "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "SECRETS_KEY"] },
+      "vars": {
+        // vite.config.ts replaces the port with PORT. Apps are under apps.localhost and the super app is
+        // handroll.localhost. Not bare localhost for the super host: the OAuth provider's patch and the passkey
+        // RP ID both want a name of its own.
+        "BASE_HOST": "apps.localhost:8787",
+        "SUPER_HOST": "handroll.localhost:8787",
+        "ENV_SUFFIX": "",
+        "RP_ID": "handroll.localhost",
+        "APPROVAL_VIEW": "simple",
+        "VAPID_SUBJECT": "https://example.com",
+        "COMMIT": "",
+        "AI_GATEWAY": "handroll-scripts",
+        "ARTIFACTS": "on",
+        "TWA_PACKAGE": "",
+        "TWA_SHA256_FINGERPRINTS": "",
+        "TWA_PREFER_PLAY": ""
+      }
+    }
+  }
+}

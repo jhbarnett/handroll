@@ -1,0 +1,12 @@
+node_modules
+.wrangler
+.dev.vars*
+!.dev.vars.example
+web/dist
+dist
+test-results
+playwright-report
+# Made by `pnpm typecheck` from wrangler.jsonc.
+/src/env.d.ts
+# The test passkey that `node e2e/deploy/check.mjs` makes. Never commit it.
+.deploy-passkey.json

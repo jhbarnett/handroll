@@ -1,0 +1,21 @@
+# A release must be a week old (in minutes) before pnpm resolves to it: most malicious releases are pulled within days.
+# It applies when a version is chosen, by `pnpm add` or `pnpm update`, not to an install from the lockfile. For a fix
+# that cannot wait, name the package in `minimumReleaseAgeExclude`, in the same change as the bump.
+minimumReleaseAge: 10080
+
+patchedDependencies:
+  '@cloudflare/workers-oauth-provider@1.3.0': patches/@cloudflare__workers-oauth-provider@1.3.0.patch
+
+# cross-spawn 7.1.2 fixes GHSA-ghv9-86vm-4v8m (command injection through Windows batch files) and was published
+# 2026-11-29. Its diff against 7.0.6 was read before it was let through. Remove this entry once it is a week old.
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
+
+# Security floors for transitive dependencies whose parents pin a vulnerable version. Drop an entry once every
+# parent asks for a fixed version itself.
+overrides:
+  # GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded pong replies. miniflare and @cloudflare/vite-plugin
+  # pin 8.21.0 and 8.22.0.
+  'ws@>=8.0.0 <8.23.0': 8.23.0
+  # GHSA-ghv9-86vm-4v8m. @modelcontextprotocol/client asks for ^7.0.5.
+  'cross-spawn@>=7.0.0 <7.1.0': 7.1.2

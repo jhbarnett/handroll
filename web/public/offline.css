@@ -1,0 +1,15 @@
+/* The offline page: sumi ink on washi paper, with the one vermilion action. */
+:root { color-scheme: light dark; --bg: #f2ede1; --text: #1d1b19; --muted: #5d5a55; --action: #c23a2b; --on-action: #f2ede1; --action-hover: #a93224; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #171513; --text: #efe8d8; --muted: #aea99d; --action: #ec5a49; --on-action: #171513; --action-hover: #f07a6b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 28rem; min-height: 100vh; margin: 0 auto; padding: max(48px, env(safe-area-inset-top)) 24px 48px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.mark { margin-bottom: 1rem; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 0.75rem; }
+p { margin: 0 0 1.5rem; color: var(--muted); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 4px; background: var(--action); color: var(--on-action); font-weight: 600; text-decoration: none; }
+.button:active { transform: translateY(1px); }
+@media (hover: hover) { .button:hover { background: var(--action-hover); } }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }

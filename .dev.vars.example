@@ -1,0 +1,8 @@
+# The secret every Handroll needs you to choose. The Deploy to Cloudflare button asks for it.
+# What you type once to enrol the first passkey: any long random string. Keep it: it is the way back in if you lose
+# every passkey.
+SETUP_SECRET=
+
+# A Handroll has three more secrets, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and SECRETS_KEY, that nobody has to choose.
+# Deployed, `pnpm run deploy` makes them for a Worker that lacks them. For local runs, make all four at once:
+#   node scripts/secrets.mjs > .dev.vars     (never commit that file)

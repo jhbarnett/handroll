@@ -1,0 +1,84 @@
+/* Handroll base stylesheet: <link rel="stylesheet" href="/_handroll/base.css">. Optional.
+   Everything sits in the `handroll` layer, so any rule of the app's own wins without a fight.
+   --accent is the app's accent colour and --on-accent the text colour that reads on it (black or white);
+   the platform sets both on :root of every page it serves, in the `handroll-accent` layer. The defaults are
+   Handroll's sumi ink on washi paper.
+   Layer order: UI SDK's behaviour CSS, then these defaults, then the app's accent, then any layer or rule of the app's. */
+@layer ui-sdk, handroll;
+@layer handroll {
+  /* `hidden` must hide whatever `display` an app gives the element. Important rules in a layer beat the app's own. */
+  [hidden] { display: none !important; }
+  :root {
+    color-scheme: light dark;
+    --accent: #1d1b19;
+    --on-accent: #fff;
+    --bg: #f2ede1;
+    --fg: #1d1b19;
+    --muted: #5d5a55;
+    --line: #c7c3b9;
+    --field-line: #857f76;
+    --surface: #eae5d9;
+    --radius: 10px;
+    --gap: 0.75rem;
+    font: 16px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171513; --fg: #efe8d8; --muted: #aea99d; --line: #423f3a; --field-line: #726c63; --surface: #22201d; }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  /* An installed app is not a web page: no pull-to-refresh, and a scroll that hits the end does not bounce the whole view. */
+  html, body { overscroll-behavior-y: contain; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--gap); }
+  a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+  img, svg { max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  button, input, select, textarea { font: inherit; color: inherit; }
+  /* Text-like fields only: a full-width radio or checkbox widens the page when an app hides it. */
+  input:not([type='checkbox'], [type='radio']), select, textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 2px solid var(--field-line);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+  button {
+    min-height: 44px; /* a comfortable touch target */
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+  }
+  button.primary, button[type='submit'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  button:disabled { opacity: 0.55; cursor: default; }
+
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list > li { display: flex; align-items: center; gap: var(--gap); padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .muted { color: var(--muted); }
+
+  /* UI SDK parts are unstyled; these defaults make them usable before the app styles them. */
+  ui-dialog-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.4); }
+  ui-dialog-content {
+    position: fixed; inset: 0; margin: auto; height: fit-content;
+    width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto;
+    padding: 1.25rem; border-radius: var(--radius); background: var(--bg); box-shadow: 0 10px 40px rgb(0 0 0 / 0.3);
+  }
+  ui-menu-content, ui-combobox-content {
+    min-width: 10rem; padding: 0.25rem; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--bg); box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  }
+  ui-menu-item, ui-combobox-item { display: block; padding: 0.5rem 0.75rem; border-radius: 6px; cursor: pointer; }
+  ui-menu-item[data-highlighted], ui-combobox-item[data-highlighted] { background: var(--surface); }
+  ui-toast-region { position: fixed; inset-inline: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); display: grid; gap: 0.5rem; justify-items: center; }
+  ui-toast { display: flex; gap: var(--gap); align-items: center; padding: 0.6rem 0.9rem; border-radius: var(--radius); background: var(--fg); color: var(--bg); }
+  ui-toast button { min-height: 36px; background: transparent; color: inherit; border-color: currentColor; }
+}

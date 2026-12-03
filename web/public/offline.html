@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#c23a2b" />
+    <title>Offline · Handroll</title>
+    <link rel="stylesheet" href="/offline.css" />
+  </head>
+  <!-- Shown by the service worker when a page cannot be reached. The page's CSP allows no inline script or style,
+       so it styles itself from offline.css, which the worker keeps with it, and Retry is a plain link to this page's
+       own address, which loads what was asked for once the connection is back. -->
+  <body>
+    <main>
+      <img class="mark" src="/brand/mark.svg" alt="" width="47" height="64" />
+      <h1>You’re offline</h1>
+      <p>Handroll can’t reach the internet right now. Your apps and everything in them are safe; check your connection and try again.</p>
+      <a class="button" href="">Retry</a>
+    </main>
+  </body>
+</html>

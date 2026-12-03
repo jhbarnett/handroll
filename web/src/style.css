@@ -1,0 +1,421 @@
+/* Handroll super app. Native elements, plain CSS, in the landing page's look: square 4px corners, a vermilion
+   bar with the mark. Sumi ink on washi paper is the whole palette, except the five topic accents on Explore's
+   idea icons (.icon.t-*, the landing page's app colours); the other neutrals are tints of sumi and washi.
+   Vermilion is the bar, one action button per screen (.action) and the odd word set in .red. Errors are amber. */
+:root {
+  --bg: #f2ede1;
+  --surface: #eae5d9;
+  --text: #1d1b19;
+  --muted: #5d5a55;
+  --line: #c7c3b9;
+  --field-line: #857f76; /* field edges: 3:1 or more on bg and surface; --line is for rules and cards */
+  --surface-hover: #e3ddcf;
+  --primary: var(--text);
+  --on-primary: var(--bg);
+  --primary-hover: #34302c;
+  --action: #c23a2b;
+  --on-action: #f2ede1;
+  --action-hover: #a93224;
+  /* The bar is the same in both schemes: washi on it is 4.57:1. The mark's creases on it are 3:1 or more. */
+  --bar-bg: #c23a2b;
+  --on-bar: #f2ede1;
+  --bar-crease: #1d1b19;
+  --link: var(--text);
+  --focus: var(--text);
+  --error-bg: #fbefc9;
+  --error-rule: #d4a017;
+  --error-icon: #a87400;
+  --radius: 4px;
+  --shadow-float: 0 2px 10px rgb(0 0 0 / 0.25);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171513;
+    --surface: #22201d;
+    --text: #efe8d8;
+    --muted: #aea99d;
+    --line: #423f3a;
+    --field-line: #726c63;
+    --surface-hover: #2b2925;
+    --primary-hover: #fbf6ea;
+    --action: #ec5a49;
+    --on-action: #171513;
+    --action-hover: #f07a6b;
+    --bar-crease: #171513;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* A pull past the top or bottom does not drag the page or reload it, as in an installed app. */
+html, body { overscroll-behavior-y: contain; }
+html { scroll-padding-bottom: 100px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.15rem; margin: 1.6rem 0 0.5rem; }
+h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+p { margin: 0.5rem 0; }
+a { color: var(--link); }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.muted:is(p) { margin: 0.25rem 0; }
+p.muted:empty { margin: 0; }
+.red { color: var(--action); }
+.nowrap { white-space: nowrap; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+code { font: 0.85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+
+/* ---- shell: header, tabs, one readable column ---- */
+.skip { position: fixed; top: 8px; left: 8px; z-index: 10; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip:focus { width: auto; height: auto; overflow: visible; clip: auto; padding: 10px 16px; border-radius: var(--radius); background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; box-shadow: var(--shadow-float); outline: 3px solid var(--on-bar); outline-offset: 2px; }
+header.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bar-bg);
+  color: var(--on-bar);
+  display: flex;
+  align-items: center;
+  padding: 6px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
+  padding-top: max(6px, env(safe-area-inset-top));
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-weight: 700; font-size: 1.15rem; text-decoration: none; min-height: 44px; }
+header.bar :focus-visible { outline-color: var(--on-bar); }
+/* The folded-paper "h" mark: two-tone, coloured for the page background or the vermilion bar. */
+.mark { display: block; flex: none; width: 20px; height: 28px; }
+.mark .paper { fill: var(--text); }
+.mark .crease { fill: var(--action); }
+header.bar .mark .paper { fill: var(--on-bar); }
+header.bar .mark .crease { fill: var(--bar-crease); }
+.mark.big { width: 47px; height: 64px; margin-bottom: 1rem; }
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 16px 16px calc(112px + env(safe-area-inset-bottom));
+}
+/* Focus lands on the main region, and on anything kept out of the tab order (a screen's heading, the Connect card's,
+   a note), only by script, such as go() in ui.tsx, never by Tab. A ring there would look like a field to type in. */
+main:focus, [tabindex="-1"]:focus { outline: none; }
+main.solo { padding-bottom: 48px; }
+
+/* The tab bar floats over the page, clear of the screen's edges, on phones and desktops alike. */
+nav {
+  position: fixed;
+  z-index: 2;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: 26rem;
+  margin: 0 auto;
+  display: flex;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+}
+nav a {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  min-height: 52px;
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+nav a[aria-current] { color: var(--bg); background: var(--text); font-weight: 700; }
+@media (hover: hover) { nav a:not([aria-current]):hover { background: var(--surface-hover); color: var(--text); } }
+nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--text); color: var(--bg); font-size: 0.75rem; line-height: 20px; text-align: center; }
+
+/* "Update ready": floats above the tab bar, out of the way until tapped. */
+.update { position: fixed; z-index: 3; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; }
+.update button { box-shadow: var(--shadow-float); white-space: nowrap; }
+
+@media (min-width: 720px) {
+  /* The same single column and the same floating tabs, with room for labels beside their icons. */
+  nav a { flex-direction: row; justify-content: center; gap: 8px; font-size: 0.95rem; min-height: 48px; }
+  nav .badge { position: static; margin-left: 2px; }
+  header.bar { padding-inline: max(16px, calc((100vw - 40rem) / 2 + 16px)); }
+}
+
+/* ---- controls ---- */
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+button.plain, .button.plain { background: transparent; color: var(--text); border-color: var(--line); }
+button.action, .button.action { background: var(--action); border-color: var(--action); color: var(--on-action); }
+/* Destructive buttons stay in ink: the confirm step says what will go, and red is not in the palette. */
+button.danger { background: transparent; color: var(--text); border-color: var(--text); }
+button:disabled { opacity: 0.55; cursor: default; }
+/* Hover only where there is a pointer; pressed nudges down 1px. */
+@media (hover: hover) {
+  button:not(.plain, .action, .danger, :disabled):hover, .button:not(.plain, .action):hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  button:is(.plain, .danger):not(:disabled):hover, .button.plain:hover { background: var(--surface-hover); border-color: var(--text); }
+  button.action:not(:disabled):hover, .button.action:hover { background: var(--action-hover); border-color: var(--action-hover); }
+}
+button:not(:disabled):active, .button:active { transform: translateY(1px); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin: 1rem 0; }
+
+.back-row { margin: 0 0 0.25rem; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); font-weight: 600; text-decoration: none; }
+@media (hover: hover) { .back:hover { color: var(--text); text-decoration: underline; } }
+.back:focus-visible { color: var(--text); text-decoration: underline; }
+
+.copyline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); margin: 0.5rem 0; }
+.copyline code { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.copyline button { flex: none; padding: 0 14px; }
+
+.notice { margin: 0.75rem 0; padding: 12px 14px; border-left: 4px solid var(--text); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; display: grid; gap: 8px; }
+/* Scrolled to, after a save or back from a service, it lands clear of the sticky bar at the top (6px + 44px + 6px,
+   more under a notch). */
+.notice, .problem, #connect { scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px)); }
+.notice p { margin: 0; }
+
+input[type='password'], input[type='text'], input[type='search'], select, textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+textarea { resize: vertical; }
+label { display: block; font-weight: 600; margin: 1rem 0 0.25rem; }
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 1rem 1rem; background: var(--surface); margin: 1rem 0; }
+legend { float: left; width: 100%; font-weight: 600; padding: 0; margin-bottom: 0.5rem; }
+legend + * { clear: both; }
+label.check { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0; padding: 4px 0; font-weight: 400; }
+input[type='checkbox'] { width: 24px; height: 24px; accent-color: var(--primary); flex: none; }
+
+dialog { max-width: min(28rem, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 1.25rem; }
+dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+dialog h2 { margin-top: 0; }
+
+/* ---- content ---- */
+.center { max-width: 26rem; min-height: 100vh; margin: 0 auto; padding: 48px 16px; display: flex; flex-direction: column; justify-content: center; }
+.center > a { align-self: flex-start; display: inline-block; margin-bottom: 1rem; }
+.center > a .mark.big { margin-bottom: 0; }
+.center .mark { align-self: flex-start; }
+.center button { width: 100%; margin-top: 1rem; }
+.recovery code { font-size: 1.25rem; font-weight: 600; word-spacing: 0.25em; }
+.field-wrap { display: flex; gap: 8px; align-items: stretch; }
+.field-wrap input { flex: 1; min-width: 0; }
+.field-wrap button { flex: none; width: auto; margin-top: 0; padding: 0 14px; }
+
+/* Errors: amber in both colour schemes, with ink text so they read on the light amber. */
+.problem { display: flex; gap: 10px; align-items: flex-start; margin: 0.75rem 0; padding: 10px 12px; border-left: 4px solid var(--error-rule); background: var(--error-bg); color: #1d1b19; font-weight: 600; }
+.problem > div { display: grid; gap: 8px; flex: 1; min-width: 0; }
+.problem > div p { margin: 0; font-weight: 400; }
+.problem .row { margin: 4px 0 0; }
+.problem a { color: inherit; text-decoration: underline; }
+/* What went wrong, folded under the sentence that says what stopped. */
+.problem details { margin: 0; }
+.problem details code { display: block; font-weight: 400; }
+.problem :focus-visible { outline-color: #1d1b19; }
+.problem button { background: #1d1b19; border-color: #1d1b19; color: #f2ede1; }
+.problem button.plain { background: transparent; border-color: #1d1b19; color: #1d1b19; }
+@media (hover: hover) {
+  .problem button:not(.plain, :disabled):hover { background: #34302c; border-color: #34302c; }
+  .problem button.plain:not(:disabled):hover { background: rgb(29 27 25 / 0.1); border-color: #1d1b19; }
+}
+/* The mark is decoration: where the browser knows the syntax it has empty alternative text, so the alert is read as its
+   words alone. */
+.problem::before { content: '!'; content: '!' / ''; flex: none; display: grid; place-items: center; width: 1.4em; height: 1.4em; margin-top: 0.05em; border-radius: 50%; background: var(--error-icon); color: var(--error-bg); font-weight: 800; line-height: 1; }
+
+.card, .facts, .banner { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin: 1rem 0; }
+.card h2 { margin-top: 0; }
+.banner { border-color: var(--text); }
+.banner h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.banner ul { margin: 0; padding-left: 1.2rem; }
+.banner a { font-weight: 600; }
+.facts h2:first-child { margin-top: 0; }
+
+.quote { margin: 1rem 0; padding: 0.75rem 1rem; border: 2px dashed var(--line); border-radius: var(--radius); background: transparent; }
+.quote figcaption { color: var(--muted); font-size: 0.85rem; }
+.quote blockquote { margin: 0.5rem 0 0; font-style: italic; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 12px; }
+.app-tile { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.tile-open { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 8px 12px; color: var(--text); text-align: center; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+.tile-open small { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.tile-manage { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.tile-open:focus-visible, .tile-manage:focus-visible { outline-offset: -3px; }
+/* An app whose script stopped after failing: its footer in the amber of errors, with the same mark as .problem. */
+.tile-manage.tile-alert { gap: 6px; background: var(--error-bg); color: #1d1b19; border-top-color: var(--error-rule); }
+.tile-alert::before { content: '!'; content: '!' / ''; flex: none; display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--error-icon); color: var(--error-bg); font-weight: 800; line-height: 1; }
+.tile-alert:focus-visible { outline-color: #1d1b19; }
+.app-tile.add-tile { border: 2px dashed var(--field-line); background: transparent; }
+.app-tile.add-tile .tile-open { color: var(--muted); font-weight: 600; }
+.add-plus { width: 56px; height: 56px; }
+@media (hover: hover) {
+  .tile-open:hover, .tile-manage:hover { background: var(--surface-hover); color: var(--text); }
+  .tile-manage.tile-alert:hover { background: #f5e3a6; color: #1d1b19; }
+  .app-tile.add-tile:hover { border-color: var(--text); }
+  .app-tile.add-tile .tile-open:hover { color: var(--text); }
+}
+.icon { display: inline-grid; place-items: center; flex: none; border-radius: 14%; }
+.icon img { display: block; }
+.apphead { display: flex; align-items: center; gap: 16px; }
+.apphead h1 { margin: 0; }
+
+.plainlist { padding-left: 1.2rem; margin: 0.5rem 0; }
+.cards { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 10px; }
+.cards li { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.cards li > div:first-child { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.cards li.done { opacity: 0.75; }
+/* A script's run opens to what it did, across the whole card. */
+.cards li > details { flex: 1 1 100%; min-width: 0; margin: 0; }
+.cards .plainlist li { display: list-item; padding: 0; background: none; border: 0; }
+.cards details pre { margin: 0.25rem 0 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cards p { margin: 0.25rem 0; }
+.tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 2px; background: var(--primary); color: var(--on-primary); font-size: 0.8rem; font-weight: 600; }
+
+table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.9rem; }
+caption { text-align: left; color: var(--muted); padding-bottom: 4px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+pre { overflow: auto; max-width: 100%; padding: 10px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); font-size: 0.8rem; }
+details { margin: 1rem 0; }
+/* What a new version changes: one file after another, its lines as text that wraps on a phone. */
+.changes { list-style: none; margin: 0.25rem 0 0.5rem; padding: 0; display: grid; gap: 14px; }
+.changes li { min-width: 0; overflow-wrap: anywhere; }
+.patch { margin: 0.35rem 0 0; background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere; }
+.command { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.patch .add { display: block; font-weight: 700; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.patch .del, .patch .at { color: var(--muted); }
+.patch .del { display: block; text-decoration: line-through; }
+.patch .at { display: block; margin: 0.4rem 0 0.1rem; font-family: system-ui, sans-serif; }
+.patch .at:first-child { margin-top: 0; }
+summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+
+p.tag { margin: 0 0 0.5rem; padding: 4px 10px; }
+.banner li { margin: 4px 0; }
+.icon svg, .split svg, .rows svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- the first run ---- */
+h1.hero { font-size: 44px; line-height: 1; letter-spacing: -0.02em; margin: 1rem 0; }
+.lede { font-size: 1.15rem; line-height: 1.45; color: var(--muted); }
+.steps { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 12px; }
+.steps li { display: flex; gap: 14px; align-items: baseline; }
+.steps li > span { flex: none; width: 22px; font-size: 28px; line-height: 1; font-weight: 700; color: var(--action); }
+.steps p { margin: 0; }
+.steps .muted { font-size: inherit; }
+.center-link { text-align: center; }
+
+/* ---- the ask box ---- */
+.ask { position: relative; margin: 1.25rem 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); display: grid; gap: 12px; }
+.ask > .problem, .ask > p { margin: 0; }
+.ask > p.muted:empty { display: none; }
+.ask textarea { background: var(--bg); }
+.ask-title { margin: 0; }
+/* The openers roll up one at a time: six, then the first again so the loop has no seam. Each has 3 s, still for the
+   first 2.34 s (ask.tsx counts on that timing). */
+.roll { height: 26px; overflow: hidden; margin: 0; font-weight: 700; }
+.roll > span { display: flex; flex-direction: column; animation: roll 18s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.roll > span > span { height: 26px; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes roll {
+  0%, 13% { transform: translateY(0); }
+  16.67%, 29.67% { transform: translateY(-26px); }
+  33.33%, 46.33% { transform: translateY(-52px); }
+  50%, 63% { transform: translateY(-78px); }
+  66.67%, 79.67% { transform: translateY(-104px); }
+  83.33%, 96.33% { transform: translateY(-130px); }
+  100% { transform: translateY(-156px); }
+}
+@media (prefers-reduced-motion: reduce) { .roll > span { animation: none; } }
+/* They hold still while you write; ask.tsx first moves one caught mid-slide on to the next phrase. */
+.ask:focus-within .roll > span, .ask.typing .roll > span { animation-play-state: paused; }
+
+/* One button with a second half that chooses who it asks. Choosing sends nothing. */
+.split { position: relative; display: inline-flex; justify-self: start; }
+.split.wide { display: flex; justify-self: stretch; }
+.split.wide > button:first-child { flex: 1; }
+.split > button:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.split > button.more { width: 48px; padding: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 1px solid color-mix(in srgb, currentColor 50%, transparent); }
+.who { position: absolute; z-index: 3; left: 0; top: calc(100% + 6px); bottom: auto; width: min(17rem, calc(100vw - 64px)); padding: 8px; background: var(--bg); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--shadow-float); }
+/* Above the button when below would run under the tab bar or off the screen (ask.tsx measures it). */
+.who.up { top: auto; bottom: calc(100% + 6px); }
+.who p.muted { margin: 4px 8px 8px; }
+.who ul { list-style: none; margin: 0; padding: 0; }
+.who li.apart { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); }
+.who button { width: 100%; min-height: 44px; justify-content: flex-start; border: 0; border-radius: 2px; font-weight: 400; }
+.who button[aria-current] { background: var(--surface); font-weight: 600; }
+.who a { display: flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 0.9rem; font-weight: 600; }
+
+/* ---- the app page ---- */
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border-top: 1px solid var(--line); }
+.lines li:last-child { border-bottom: 1px solid var(--line); }
+.requests li, .runs li { flex-wrap: wrap; gap: 2px 12px; padding: 8px 0; }
+.requests li > span, .runs li > span { min-width: 0; overflow-wrap: anywhere; }
+/* A failed run: the plain line, and the script's own error under it as detail. */
+.runs .failed { display: grid; gap: 2px; }
+.runs .failed code { color: var(--muted); }
+.domain-preview { font-size: 0.9rem; color: var(--muted); margin: 0.25rem 0 0; }
+.domain-preview code { color: var(--text); font-weight: 600; }
+button.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; }
+@media (hover: hover) { button.link:not(:disabled):hover { background: none; color: var(--muted); } }
+
+/* ---- Explore ---- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chips button { flex: none; min-height: 44px; padding: 0 12px; background: var(--surface); color: var(--text); border: 1px solid var(--line); font-size: 0.9rem; }
+.chips button[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+h2.red { font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.01em; }
+h1 + h2.red { margin-top: 0; }
+/* An idea's logo is a whole app icon, colour included, so it takes an app icon's corners and nothing else. */
+.logo { display: block; flex: none; border-radius: 14%; }
+.shelf-head { margin: 1.6rem 0 0.6rem; }
+.shelf-head h3, .shelf-head p { margin: 0; }
+.shelf-head h3 { font-size: 1.15rem; }
+.ideas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ideas a { display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+@media (hover: hover) { .ideas a:hover { background: var(--surface-hover); } }
+.ideas a > span:last-child { display: flex; flex-direction: column; }
+.checks { margin: 0; padding-left: 1.2rem; }
+.checks li { margin: 4px 0; }
+/* An idea's prompt is long, so its box is tall enough to read a good part of it, and the button stays near. */
+.long textarea { min-height: 16rem; }
+
+/* ---- Settings ---- */
+.rows { list-style: none; margin: 0.5rem 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.rows li + li { border-top: 1px solid var(--line); }
+.rows a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 16px; color: var(--text); text-decoration: none; }
+.rows a > span { display: flex; flex-direction: column; }
+.rows svg { flex: none; }
+@media (hover: hover) { .rows a:hover { background: var(--surface-hover); } }
+/* Something that needs the owner, on a Settings row: an amber tag with ink text, like an error, in both schemes.
+   It keeps its own fill on the row's hover. align-self keeps it from stretching across the row's column. */
+.row-badge { align-self: flex-start; margin-top: 4px; padding: 1px 8px; border-radius: 2px; border-left: 3px solid var(--error-rule); background: var(--error-bg); color: #1d1b19; font-size: 0.85rem; font-weight: 600; }
+button.wide { width: 100%; margin-top: 1rem; }
+nav a[aria-current] .badge { background: var(--bg); color: var(--text); }

@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "notch",
+    "name": "Notch",
+    "shelf": "daily",
+    "about": "A few habits, one tap a day, and a run you will not want to break.",
+    "gets": [
+      "Today’s habits on one screen, one tap each",
+      "Your current run and your longest, for every habit",
+      "The whole year as a grid of days, and a nudge in the evening"
+    ],
+    "ask": "A habit tracker. I keep a handful of habits. Each has a name, a colour, and how often it is due: every day, on certain weekdays, or so many times a week. The first screen is today: each habit due today is a large button that I tap to mark done, and tap again to undo; a habit that counts, such as glasses of water, takes one tap for each, up to its target. Beside each is its current run. A habit's own page shows the current and the longest run, the share of due days I kept in the last 30, and the whole year as a grid of days, darker where it was done. A day I was ill or away can be marked as skipped, which does not break a run. I can fill in yesterday if I forgot, but nothing older than a week. Each evening at 8 a script sends my phone one notification listing the habits still not done today, and sends nothing when all are done; so the app needs a switch for notifications. It must work with no signal. Ask me first which habits I want to start with, and my time zone. Call it Notch. Accent #b9a6ff. Icon: a tally of four black strokes with a red one across them, on lilac."
+  },
+  {
+    "slug": "tuppence",
+    "name": "Tuppence",
+    "shelf": "daily",
+    "about": "Everything you spend, logged in two taps, and what is left for the month.",
+    "gets": [
+      "A number pad, a category, done: two taps to log it",
+      "A budget for each category, and what is left in it",
+      "This month against the last six, category by category"
+    ],
+    "ask": "A spending tracker that I will use every day. Logging a purchase must take two taps: the app opens on a number pad, I type the amount and tap a category, and it is saved with today's date. A note, and a different date, are optional. Start me with groceries, eating out, transport, bills, home, fun and other; let me add, rename and reorder categories and give each a colour. I give each category a monthly budget. The home screen shows what is left to spend this month, in total and for each category, as bars that fill, with the days left in the month. A second screen lists every purchase by day, with search, and I can edit or delete one, with undo. A third compares this month with each of the last six, category by category. Costs that repeat every month, such as rent or a phone contract, I enter once with their day, and the app adds them on that day. Keep every amount as a whole number of the smallest unit of my currency, so that the sums are exact. It must work with no signal, because I will use it at the till. Ask me first for my currency, the day of the month my month starts, and a budget for each category. Call it Tuppence. Accent #ffe08a. Icon: two copper coins, the front one showing a 2, on pale yellow."
+  },
+  {
+    "slug": "ladle",
+    "name": "Ladle",
+    "shelf": "daily",
+    "about": "Every recipe you cook in one place, filed for you from a link.",
+    "gets": [
+      "Share a link from your phone, and your agent files the recipe",
+      "A cooking view in big type, with the screen kept on",
+      "Servings scaled, and a shopping list for what you plan to cook"
+    ],
+    "ask": "A recipe book for the things I cook. A recipe has a title, where it came from, the servings, the times, a list of ingredients, the steps, tags, and my own notes. There are three ways in: I type one; I paste the text of one and the app splits it into ingredients and steps for me to tidy; or I share a link from my phone into the app, where it waits in a list called To file, and when I ask you, you read each link and add the recipe as a record. The first screen is the book: every recipe, with search across titles, ingredients and tags, and filters for tags and favourites. A recipe's page can scale the servings, which rescales every quantity, and has a cooking view: one step at a time in very large type, the ingredients one tap away, and the screen kept on. I can mark a recipe as cooked, with the date, and star it. Choosing recipes for the week makes a shopping list of their ingredients, merged and grouped by aisle, to tick off in the shop. Keep ingredients and steps as lists of plain text, so that search finds them. It must work with no signal. Ask me first whether I cook in grams or in cups, and start the book with three recipes I name. Call it Ladle. Accent #ff6b57. Icon: a cream ladle with steam rising from it, on coral."
+  },
+  {
+    "slug": "iron",
+    "name": "Iron",
+    "shelf": "daily",
+    "about": "Your lifts, set by set, with last time’s numbers already on the screen.",
+    "gets": [
+      "Your own routines, and today’s workout one tap away",
+      "Last time’s weight and reps beside every set",
+      "A rest timer, and a chart of every lift over time"
+    ],
+    "ask": "A strength training log for the gym. I build routines (push, pull, legs, or my own), each a list of exercises with a target number of sets and reps. Starting a workout opens the first exercise with a row for each set. Each row shows what I lifted last time; logging a set is one tap to repeat it, or two to change the weight or the reps with large plus and minus buttons. Logging a set starts a rest timer on the screen, with a sound and a vibration at the end; let me set the rest for each exercise. I can swap, add or skip an exercise mid-workout, and the screen stays on while a workout runs. Finishing saves the workout with its date, how long it took and the total weight moved. A history screen lists past workouts. Each exercise has a chart of its best set over time and my records: heaviest weight, most reps, best estimated one-rep maximum. Start me with a library of 40 common barbell, dumbbell, machine and bodyweight exercises grouped by muscle, and let me add my own. It must work with no signal, because gyms are in basements. Ask me first whether I lift in kilograms or pounds, and which routine I follow. Call it Iron. Accent #39424e. Icon: a cream dumbbell with orange collars, tilted, on gunmetal grey."
+  },
+  {
+    "slug": "hindsight",
+    "name": "Hindsight",
+    "shelf": "daily",
+    "about": "One line a day, and what you wrote on this day in other years.",
+    "gets": [
+      "Today’s line, written in under a minute",
+      "The same date in earlier years, right beneath it",
+      "A nudge at nine if today is still blank"
+    ],
+    "ask": "A journal of one line a day. The app opens on today with the cursor ready: I write a sentence or two, up to about 300 characters with a quiet counter, and pick a mood from five faces if I want to. It saves as I type. Directly underneath it shows what I wrote on this same date in every earlier year, newest first; that is the point of the app. I can go to any day from a calendar that marks the days I wrote on, and fill in or edit a day I missed. A search finds any word I have ever written. A year view shows the twelve months as rows of days, coloured by mood, with the number of days written. Let me set one question to show as the placeholder, such as \"What will you remember about today?\". Each evening at 9 a script sends my phone one notification if today is still blank, and nothing otherwise; so the app needs a switch for notifications. Once a year I will ask you to read the year back and tell me what you notice. It must work with no signal. Ask me first for my time zone, and whether I want the mood faces. Call it Hindsight. Accent #5a3422. Icon: a cream notebook held shut by a black band, with a red ribbon hanging out, on dark brown."
+  },
+  {
+    "slug": "dog-ear",
+    "name": "Dog-ear",
+    "shelf": "daily",
+    "about": "Share any link into it, and find it again next month.",
+    "gets": [
+      "In your phone’s share sheet: two taps to save a link",
+      "To read, read and starred, with tags of your own",
+      "Search across every title, note and tag"
+    ],
+    "ask": "A reading list for links I want to come back to. It must appear in my phone's share sheet: I share a page from any app and it is saved at once with its title and address, even with no signal, and I can add a tag or a note then or later. The first screen is To read, newest first, each link with its title, the site it is from, and how long ago I saved it. Opening one takes me to the page; when I come back, the app asks whether I finished it, and a finished link moves to Read. I can star the ones worth keeping, add and remove tags, and write a line on why it mattered. Search covers titles, sites, tags and notes, and the tags are a row of chips to filter by. A link I have not opened in 60 days is marked as going stale, and one screen lets me clear those out in a batch, with undo. Each Sunday at 9 in the morning a script sends my phone one notification naming the three oldest unread links; so the app needs a switch for notifications. Once a month I will ask you to read the titles and tell me what I seem to be collecting. Ask me first for my time zone and a few tags to start with. Call it Dog-ear. Accent #7d8f2b. Icon: a cream page with its corner folded down in yellow, on olive green."
+  },
+  {
+    "slug": "stint",
+    "name": "Stint",
+    "shelf": "daily",
+    "about": "Twenty-five minutes on one thing, and a count of where the time went.",
+    "gets": [
+      "One big dial: start, and the screen stays on until it rings",
+      "Each stint filed under what you were working on",
+      "Today, this week and your best day, in hours of real focus"
+    ],
+    "ask": "A focus timer. I pick what I am working on from a short list of my own projects and tap start, and a large dial counts down 25 minutes; then comes a break of 5 minutes, and a longer one of 15 after every fourth stint. Let me change all three lengths. While a stint runs the dial fills the screen and the screen stays on, and at the end it plays a soft chime and vibrates. The timer must be right even if I switch away and come back, so work from the time the stint started, not from a count of ticks. If I stop early, ask whether to keep it as a short stint or throw it away. Every finished stint is saved as a record with its project, its start time and its length, and I can add a line on what I got done. The home screen shows today's stints as a row of filled dots against my daily goal. A second screen shows this week by day and by project, in hours and minutes, with my best day and my current run of days that met the goal. Projects can be added, renamed, coloured and archived. It must work with no signal. Ask me first for my projects and my daily goal. Call it Stint. Accent #b9ece2. Icon: a stopwatch dial with a red wedge for twenty-five minutes, on pale aqua."
+  },
+  {
+    "slug": "nines",
+    "name": "Nines",
+    "shelf": "fun",
+    "about": "Sudoku with no adverts, a new puzzle every day, and your times kept.",
+    "gets": [
+      "Fresh puzzles at four levels, each with exactly one solution",
+      "Pencil marks, undo, and a hint that explains itself",
+      "A daily puzzle, your best times and your run of days"
+    ],
+    "ask": "A sudoku game for one. It makes its own puzzles on the phone, at four levels: gentle, steady, hard and fiendish. Every puzzle must have exactly one solution, and it must be solvable by logic alone; grade it by the hardest technique a logical solver needs, not only by how many numbers are given. There is also one daily puzzle, the same all day, made from the date. To play, I tap a cell and then a number on a pad at the bottom, or a number and then the cells. A pencil mode puts small candidate numbers in a cell, and placing a number clears that candidate from its row, column and box. Tapping a number highlights every cell that holds it, and the pad dims a number once all nine are placed. There is undo without limit, an eraser, and a hint that explains the next logical step instead of only filling it in. Mistakes are not flagged unless I turn that on; a check button shows them when I ask. A timer runs, and pauses when I leave. The game in progress is saved as a record, so I can close the app and carry on later. Finished games are kept with their level, time and hints used; a stats screen shows my best and average time at each level and my run of daily puzzles. Large numbers, strong contrast, a dark theme, and no signal needed. Call it Nines. Accent #cdbfa8. Icon: a black 9 in one cream cell of a grid, on stone."
+  },
+  {
+    "slug": "patience",
+    "name": "Patience",
+    "shelf": "fun",
+    "about": "Klondike solitaire, dealt fair, with nothing to sell you.",
+    "gets": [
+      "Tap a card and it goes where it can; drag it if you would rather",
+      "Draw one or draw three, undo, and a hint when you are stuck",
+      "Your wins, your best time and your longest winning run"
+    ],
+    "ask": "Klondike solitaire, also called patience, for one player with a standard pack of 52 cards: seven columns, a stock and a waste pile, and four foundations built up by suit from the ace. Let me choose between drawing one card and drawing three. Every deal has a number, so that I can play the same deal again. To move, I tap a card and it goes to the best legal place; I can also drag a card or a run of cards, and a double tap sends a card to its foundation. When every card is face up, offer to finish the game for me. There is undo without limit, a hint that shows a legal move or says there is none, and a new deal button that asks before it throws a game away. Draw the cards yourself, with no image files: large corner numbers and suit symbols that can be read at arm's length, in red and black, with an option for four-colour suits. Cards should slide to their place quickly, and a win deserves a small celebration. The game in progress is saved as a record, so it survives closing the app. Every finished game is kept with whether I won, the time and the number of moves; a stats screen shows games played, the share won, my best time and my longest winning run, separately for draw one and draw three. It must fit a phone held upright and work with no signal. Call it Patience. Accent #0e5a63. Icon: a column of three playing cards, the top one the ace of spades, on dark teal."
+  },
+  {
+    "slug": "haystack",
+    "name": "Haystack",
+    "shelf": "fun",
+    "about": "A word search every day, and ones made from your own words.",
+    "gets": [
+      "A new grid each day, and themes to play through",
+      "Drag across the letters; found words are struck off the list",
+      "Ask for a puzzle of anything: your street, your family, this week’s spellings"
+    ],
+    "ask": "A word search game for one. Each puzzle is a grid of letters that hides the words of one theme, with the list of words beneath it. I find a word by dragging a finger across its letters in a straight line: across, down or diagonally, forwards or backwards. A found word stays highlighted in a colour of its own and is struck off the list. Three sizes: 8 by 8 with 8 words, 11 by 11 with 12, and 14 by 14 with 18. The app builds each grid itself from a theme's words, fills the rest with letters, and makes sure no listed word appears twice. The themes are records, each a title and a list of 20 to 30 words. Write me 30 themes to start with (the kitchen, birds, football, the sea), and whenever I ask you for one (\"one about my family\", \"this week's spelling words\") you add it as a record. There is a daily puzzle, the same all day, chosen by the date. A timer runs, and pauses when I leave; a hint flashes the first letter of a word I have not found. The puzzle in progress is saved as a record. Finished puzzles are kept with their theme, size and time, and a stats screen shows how many I have solved, my best time at each size and my run of daily puzzles. Big letters, a dark theme, and no signal needed. Call it Haystack. Accent #a3238e. Icon: a grid of cream letter tiles with the word HAY found in yellow, on magenta."
+  },
+  {
+    "slug": "buzzer",
+    "name": "Buzzer",
+    "shelf": "day",
+    "about": "Quiz night, where every question is about your own family.",
+    "gets": [
+      "Rounds of questions your agent writes from the stories you tell it",
+      "One question to a screen, big enough to read out across the table",
+      "Team scores, and a tie-break when it comes to it"
+    ],
+    "ask": "A quiz night for one evening, where every question is about my own family and friends. Before you build, ask me who is coming and for ten or so stories, facts and in-jokes about them. Then write 30 questions from what I tell you, in 5 rounds of 6, and one tie-break, each with its answer. Keep them as records, and let me edit any of them in the app. The app runs the night from one phone. I name the teams, then it shows one question to a screen in type big enough to read aloud; I tap to reveal the answer, then tap the teams that got it right. It keeps the scores, shows the table after each round, and ends with the winner, or with the tie-break question if it is level. It must work with no signal. Call it Buzzer. Accent #6a35e8. Icon: a yellow buzzer button on violet."
+  },
+  {
+    "slug": "stall",
+    "name": "Stall",
+    "shelf": "day",
+    "about": "A till for one Saturday: the yard sale, the bake sale, the craft fair.",
+    "gets": [
+      "Your prices as big buttons, one tap a sale",
+      "The change to hand back, worked out for you",
+      "What you took and what sold, when you pack up"
+    ],
+    "ask": "A till for a one-day stall: a yard sale, a bake sale or a table at a craft fair. I set up the things I am selling with a price each, plus a few plain price buttons for everything else. Selling is one tap on a big button, and several taps make one sale with a total. When someone hands me a note, I tap what they gave me and it tells me the change. Keep every sale as a record with its time, so a mistake can be undone. The top of the screen always shows today's takings and the number of sales. At the end, give me a pack-up summary: the total, what sold and how many of each, and how much cash should be in the tin: the float I started with plus the takings. It will be used outdoors, so it needs large buttons, strong contrast, and to work with no signal. Ask me first for my currency and my starting float. Call it Stall. Accent #f7c325. Icon: a red and white striped market awning on yellow."
+  },
+  {
+    "slug": "versus",
+    "name": "Versus",
+    "shelf": "day",
+    "about": "Can’t choose? Two at a time, until there is a winner.",
+    "gets": [
+      "Any list you are stuck on: names, paint colours, places to go",
+      "Two options at a time; tap the one you like more",
+      "A ranking at the end, and where two of you agree"
+    ],
+    "ask": "An app that settles a choice I cannot make, by showing me two options at a time. I type or paste a list of up to about 30 options: baby names, paint colours, places to go on holiday. It then shows two of them, as large as the screen allows, and I tap the one I prefer. It should pick useful pairs, not every possible pair: keep a rating for each option (Elo is fine) and stop when the top five have settled, then show the whole list ranked, with the winner at the top. A second person can play the same list under their own name on the same phone; then show the two rankings side by side and mark the options we both put in our top five. Keep each list, its options and every choice as records, so a choice can be undone and a list picked up again later. Call it Versus. Accent #ff6a13. Icon: a white lightning bolt between an orange half and a blue half."
+  },
+  {
+    "slug": "feast",
+    "name": "Feast",
+    "shelf": "day",
+    "about": "One big meal, worked backwards from the minute you sit down.",
+    "gets": [
+      "Every dish, with how long it preps, cooks and rests",
+      "One timeline: what goes in, and when",
+      "On the day, what is next and how long you have"
+    ],
+    "ask": "An app for cooking one big meal, such as a Sunday roast or a holiday dinner. I give it the time we sit down to eat and the dishes. Each dish has steps, each with how long it takes (prep, cook, rest), the oven temperature if it needs one, and whether it uses the oven or the hob. The app works backwards from the sit-down time and gives me one timeline for the whole meal: at each time, what to do. It warns me where two dishes need the oven at different temperatures at once, or where I would need more hob rings than I have. On the day there is a cooking screen: the step to do now in large type, a countdown to the next one, and a tick for each step done. If I am running late I move the sit-down time and everything shifts. Before you build, ask me what I am cooking, for how many people, and what my oven and hob can hold; then fill in the dishes with the usual timings, for me to correct. It must work with no signal. Call it Feast. Accent #6f1d46. Icon: a dinner plate with clock hands, between a fork and a knife."
+  },
+  {
+    "slug": "jaunt",
+    "name": "Jaunt",
+    "shelf": "season",
+    "about": "One trip, one app: the plan, the bookings and what to pack.",
+    "gets": [
+      "Each day of the trip in order, with times and addresses",
+      "Every booking and its confirmation number, even with no signal",
+      "A packing list for each traveller, ticked off as you go"
+    ],
+    "ask": "An app for one trip, and only that trip. It keeps three things. First, the days: each day of the trip in order, with what is planned, at what time and where. Second, the bookings: flights, trains, places to stay, cars and tables, each with its dates and times, address, confirmation number and cost. I will paste my confirmations to you and you add them as records; I can also add and edit them myself. Third, a packing list for each traveller, ticked off as we pack. The app opens on today: what happens next, where it is, and the booking that goes with it. Any address can be shown full-screen in large type, to hold up to a taxi driver. Let me share a link from my phone into the app as an idea for the trip (somewhere to eat, something to see) and move ideas onto a day later. Everything must work with no signal, because I will be abroad. When the trip is over, show what it all cost. Ask me first where and when I am going, and who with. Call it Jaunt. Accent #0aa39a. Icon: a cream luggage tag on turquoise."
+  },
+  {
+    "slug": "small-hours",
+    "name": "Small Hours",
+    "shelf": "season",
+    "about": "A newborn’s feeds, nappies and sleep, logged with one thumb at 3am.",
+    "gets": [
+      "Three big buttons: feed, nappy, sleep",
+      "How long since the last feed, and on which side",
+      "The last week on one page, for the midwife or health visitor"
+    ],
+    "ask": "A log for a newborn's first twelve weeks, made to be used with one thumb at 3am. The first screen has three large buttons: feed, nappy, sleep. A feed is breast (left or right, with a timer I start and stop) or bottle (how much). A nappy is wet, dirty or both. Sleep is a timer I start and stop. One tap records it with the time, and I can correct the time or the details afterwards. Above the buttons it always shows how long since the last feed and on which side, how long since the last nappy, and whether the baby is asleep and for how long. A second screen shows each day as a timeline with its totals: feeds, wet and dirty nappies, hours of sleep. A third makes one page for the last seven days, to show a midwife or health visitor. Use a dark screen with dim, warm colours, no bright white, and very large touch targets. It must work with no signal. It records and shows; it gives no medical advice. Ask me first for the baby's name and date of birth, and show the age in days and weeks. Call it Small Hours. Accent #2e2a86. Icon: a pale yellow crescent moon and one star on indigo."
+  },
+  {
+    "slug": "doorstep",
+    "name": "Doorstep",
+    "shelf": "season",
+    "about": "Score every place you view while you are still on its doorstep.",
+    "gets": [
+      "Each viewing: the price, the size, the commute, the catch",
+      "Your gut score, taken the minute you walk out",
+      "The shortlist side by side, so the best one is plain"
+    ],
+    "ask": "An app for one house hunt. For each place I view, it keeps the address, the listing link, the price or rent, the size, the date and time of the viewing, and the agent's name and number. Let me share a listing from my phone's browser into the app to start an entry. Right after a viewing, standing on the doorstep, I fill in a scorecard in under a minute: a score out of 5 for each thing I care about, a gut feeling out of 10, the best thing, the worst thing, and anything to check later. Before you build, ask me whether I am renting or buying and which five or six things matter most to me (light, noise, damp, the kitchen, the commute, outside space), and build the scorecard from those. The main screen is the shortlist: every place ranked by its scores with the price beside it, and a way to put two or three side by side. I can mark a place as viewing booked, viewed, offer made, lost or ruled out, with the reason. It must work with no signal, because basements have none. Call it Doorstep. Accent #1e5f47. Icon: a cream front door standing ajar, with yellow light behind it, on dark green."
+  },
+  {
+    "slug": "kit-bag",
+    "name": "Kit Bag",
+    "shelf": "season",
+    "about": "What each child needs for school tomorrow, sent to you at seven tonight.",
+    "gets": [
+      "The week for each child: swimming kit, recorder, library book",
+      "A message every evening with tomorrow’s list",
+      "One-off days too: the trip, the cake sale, the costume"
+    ],
+    "ask": "An app that tells me what each of my children needs for school tomorrow. For each child it keeps what they need on each day of the week this term (PE kit, swimming things, an instrument, a library book) and one-off things on a date (a trip, money for a cake sale, a costume). The first screen is tomorrow: each child, with a list to tick off as I pack the bags. I can flick to today or to any day this week. Every evening at 7 it sends my phone one notification with tomorrow's list for each child, and it sends nothing when tomorrow needs nothing or is not a school day. So the app needs a switch for notifications and a script that runs at that hour. Let me mark holidays and days off. When a term ends I will give you the new timetable and you update the records. Ask me first for my children's names, their week, and my time zone. Call it Kit Bag. Accent #19a7e0. Icon: a cream school backpack with an orange pocket on sky blue."
+  },
+  {
+    "slug": "swot",
+    "name": "Swot",
+    "shelf": "season",
+    "about": "Learn one thing by one date, in lessons your agent writes for you.",
+    "gets": [
+      "A course cut to fit your deadline, a few minutes a day",
+      "Cards that come back just before you forget them",
+      "The days left, and whether you are on pace"
+    ],
+    "ask": "An app to learn one thing by one date: enough Portuguese for a week in Lisbon, the Highway Code before my test, the names of everyone at my new job. Before you build, ask me what I want to learn, by when, how many minutes a day I have, and what I already know. Then write the course yourself, as records: short lessons in order, and for each lesson a set of cards with a prompt on the front and the answer on the back. Size the course to fit the days I have. Each day the app shows today's lesson and then tests me on cards, old and new. I say whether I knew each one; cards I get wrong come back sooner and cards I know come back later (spaced repetition, with each card's next date kept on its record). The first screen shows the days left, today's session, and whether I am ahead or behind. It must work with no signal. Once a week I will ask you to read my results and rewrite the lessons still to come around what I keep getting wrong. Call it Swot. Accent #f0287c. Icon: three flashcards fanned out, on hot pink."
+  },
+  {
+    "slug": "mend",
+    "name": "Mend",
+    "shelf": "season",
+    "about": "The exercises your physio gave you, for exactly as long as you need them.",
+    "gets": [
+      "Today’s exercises, with sets, reps and holds",
+      "A tick for each one, and how it felt afterwards",
+      "The weeks on one chart, to take to your next appointment"
+    ],
+    "ask": "An app for one course of physiotherapy exercises, which I will delete when I am better. I will give you the sheet my physio gave me, typed or as a photo. You add each exercise as a record: its name, how to do it in a sentence or two, the sets, reps or hold time, and on which days and how many times a day I should do it. The app opens on today: the exercises still to do, each with a large tick, and a counter or timer for the reps and holds. After a session it asks me one question, how the injury felt from 0 to 10, with room for a note. It shows my run of days without a miss, but a missed day is only marked, never scolded. A progress screen charts the pain score and the sessions done, week by week, and makes one page I can show the physio at my next appointment. When the physio changes the plan I will tell you, and you change the records. It only records what I was told to do; it gives no medical advice. It must work with no signal. Ask me first what the injury is, how long the plan runs, and when my next appointment is. Call it Mend. Accent #6fd8ae. Icon: a sticking plaster on mint green."
+  },
+  {
+    "slug": "box-14",
+    "name": "Box 14",
+    "shelf": "keeps",
+    "about": "Know what is in every box in the loft without opening one.",
+    "gets": [
+      "A number on every box, and a list of what is inside",
+      "Search “fairy lights”, get “Box 14, loft, left of the hatch”",
+      "Works up a ladder, with no signal"
+    ],
+    "ask": "An inventory of the boxes in my loft, garage and cupboards, so I can find a thing without opening every box. Each box has a number that I write on it in marker pen, a place (loft, garage, under the stairs), a spot within that place (left of the hatch, top shelf) and a list of what is inside. Adding must be quick, because I will be doing it up a ladder: pick or create the box, then type the things one after another, pressing enter between them. The first screen is a search box. I type \"fairy lights\" and it shows \"Box 14, loft, left of the hatch\" in large type, with the rest of that box's contents below. Keep each box's contents as a list of plain words, so that search finds them. I can also browse by place, move a box to another place, mark a thing as taken out, and see which boxes I have not opened for over a year. The app suggests the next free box number. It must work with no signal. Call it Box 14. Accent #d9a35f. Icon: the number 14 stencilled in black on a taped cardboard box."
+  },
+  {
+    "slug": "brolly",
+    "name": "Brolly",
+    "shelf": "keeps",
+    "about": "One question every morning: do you need an umbrella today?",
+    "gets": [
+      "A yes or a no that fills the screen",
+      "Checked every hour against the forecast where you live",
+      "A message at seven, and only on the days it is yes"
+    ],
+    "ask": "An app that answers one question: do I need an umbrella today? The screen shows a very large YES or NO and one line of why, such as \"Rain likely from 3 to 5pm\". Under that is a strip of the hours I am usually out of the house, each marked wet or dry. The answer comes from a script that runs every hour, reads the hourly chance of rain for where I live from Open-Meteo's free forecast (api.open-meteo.com, which needs no key) and saves the verdict as a record for the page to show. It is YES when the chance of rain is 40% or more in any hour I am out; let me change that number and my hours in the app. At 7 each morning it sends my phone a notification, but only on the days the answer is YES, so the app needs a switch for notifications. Ask me first where I live (you will need its latitude and longitude), my time zone, and the hours I am usually out. Call it Brolly. Accent #2348e0. Icon: a yellow umbrella in the rain, on blue."
+  },
+  {
+    "slug": "completist",
+    "name": "Completist",
+    "shelf": "keeps",
+    "about": "A tick-list for your own quest: every Ghibli film, all 214 Wainwrights.",
+    "gets": [
+      "The whole list, loaded for you by your agent",
+      "Tick one off with the date and a line about the day",
+      "How far through you are, and what is left"
+    ],
+    "ask": "A tick-list for one quest of mine: a complete set of things I want to see, do, climb, watch, eat or visit. Before you build, ask me what the quest is (every Studio Ghibli film, all 214 Wainwrights, every station on a line, the 50 states). Then load the whole list yourself as records, one for each thing, with its name and two or three facts that suit the list (height and area for a hill, year and director for a film), in a sensible order. Before you add them, tell me how many there are and where the list came from. In the app I tick a thing off with the date, a line about the day, and who I was with. The first screen shows how far through I am as a number and a ring, the last few I ticked, and a suggestion for the next one. I can sort and filter the rest by any of the facts, and search by name. A finished quest gets a proper ending: one page with the whole list in the order I did it. It must work with no signal. Call it Completist. Accent #0f9d63. Icon: a grid of nine dots on green, eight filled in and one still empty."
+  },
+  {
+    "slug": "fusebox",
+    "name": "Fusebox",
+    "shelf": "keeps",
+    "about": "Your home’s own manual: where the stopcock is, and when the boiler is due.",
+    "gets": [
+      "The facts you always forget: paint colours, filter sizes, where things are",
+      "Every job the house needs, and how often",
+      "What is due this month, and when you last did it"
+    ],
+    "ask": "A manual for my own home. It keeps two things. First, facts: where the stopcock, fuse box and meters are, the paint colour in each room, the sizes of filters, bulbs and batteries, and the make and model of each appliance, with where its manual is and when its warranty ends. Second, jobs that come round: servicing the boiler, clearing the gutters, bleeding the radiators, testing the smoke alarms. Each job has how often it is due (every so many weeks, months or years, or in certain months), how to do it or who to call, and what it cost last time. The first screen shows what is due this month and what is overdue. When I mark a job done, with the date and the cost, the app works out when it is next due and keeps the history. Everything is searchable, so \"hallway paint\" or \"boiler\" finds the answer at once. Before you build, ask me about my home (house or flat, owned or rented, the heating, a garden or not) and fill in a starter list of jobs that suit it, for me to prune. I will add facts by telling you as I come across them. It must work with no signal. Call it Fusebox. Accent #c8e21a. Icon: a black fuse box with four switches, one of them tripped, on lime yellow."
+  },
+  {
+    "slug": "overheard",
+    "name": "Overheard",
+    "shelf": "keeps",
+    "about": "The things your people say, kept before you forget them.",
+    "gets": [
+      "A quote, who said it and when, saved in seconds",
+      "How old they were that day, worked out for you",
+      "One from this week in years past, each time you open it"
+    ],
+    "ask": "A quote book for the funny, wise and strange things my family and friends say. Adding one must take seconds, because it happens mid-conversation: the app opens ready to type, I write what was said, tap who said it, and it is saved with today's date. I can add where we were or what was going on. Each person has a name and, if I give one, a date of birth, so that every quote shows how old they were that day (\"Maya, aged 4\"). The main screen is the book: newest first, set like quotations in large type, with search and a filter for each person. Each time I open the app, the top of the screen shows a quote from this week in an earlier year, or a random one if there is none. Let me star favourites, and make a page of one person's best lines that I can print or read out at a birthday. It must work with no signal. Ask me first who the regulars are. Call it Overheard. Accent #ffc2a1. Icon: a black speech bubble with quotation marks, on peach."
+  }
+]

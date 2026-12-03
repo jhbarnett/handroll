@@ -1,0 +1,13 @@
+diff --git a/dist/oauth-provider.js b/dist/oauth-provider.js
+index e8d72f559061011f6372ef4624101d6f757d4f1a..bf58d32ab20919567b5a6df874b18ebd7c9cb0e3 100644
+--- a/dist/oauth-provider.js
++++ b/dist/oauth-provider.js
+@@ -980,7 +980,7 @@ function isLoopbackHostname(hostname) {
+ * and no option exists to allow it.
+ */
+ function hasAcceptedCanonicalScheme(url) {
+-	return url.protocol === "https:" || url.protocol === "http:" && isLoopbackHostname(url.hostname);
++	return url.protocol === "https:" || url.protocol === "http:" && (isLoopbackHostname(url.hostname) || url.hostname.toLowerCase().endsWith(".localhost"));
+ }
+ /** Validate an RFC 3986-safe HTTP(S) resource identifier for RFC 8707. */
+ function validateResourceUri(uri) {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 52 52" role="img">
+  <title>Handroll</title>
+  <g fill="#ffffff">
+    <polygon points="16,47 26,32.6 16,54" />
+    <polygon points="36.3,34 41,24 38,34" />
+    <polygon points="38,34 48,34 38,39" />
+    <polygon points="16,10 26,10 26,32.6 16,47" />
+    <polygon points="16,54 27,54 41,24 30,24" />
+    <polygon points="41,24 48,34 38,34" />
+    <polygon points="38,39 48,34 48,54 38,54" />
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+{
+  "about": "Save links from the phone (including Share from Chrome, offline too) and find them again by search or tag. Each bookmark keeps its title, tags, a note and whether it has been read.",
+  "slug": "bookmarks",
+  "name": "Bookmarks",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fffaf0\"/><stop offset=\"1\" stop-color=\"#e8e0cf\"/></linearGradient></defs><ellipse cx=\"270\" cy=\"490\" rx=\"140\" ry=\"16\" fill=\"#0b1660\" opacity=\".22\"/><g transform=\"rotate(-6 256 256)\"><path d=\"M150 24h212a28 28 0 0 1 28 28v432l-134-86-134 86V52a28 28 0 0 1 28-28z\" fill=\"url(#g)\"/><path d=\"M362 24a28 28 0 0 1 28 28v432l-48-31V24z\" fill=\"#cfc4ad\"/><path d=\"M170 52h36v300h-36z\" fill=\"#fff\" opacity=\".7\"/><circle cx=\"256\" cy=\"178\" r=\"56\" fill=\"#f2683c\"/><circle cx=\"240\" cy=\"162\" r=\"16\" fill=\"#ffb59a\"/></g></svg>",
+  "accent": "#2f4ae0",
+  "kinds": [
+    {
+      "name": "bookmark",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "added": {
+            "type": "string",
+            "description": "Date saved, YYYY-MM-DD"
+          }
+        },
+        "required": [
+          "url",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "search_fields": [
+        "title",
+        "url",
+        "note",
+        "tags"
+      ]
+    }
+  ],
+  "grants": {
+    "records": {
+      "bookmark": "write"
+    },
+    "share_target": true
+  }
+}

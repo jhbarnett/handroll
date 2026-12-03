@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #c23a2b; }
+    .paper { fill: #f2ede1; }
+    .crease { fill: #1d1b19; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1d1b19; }
+      .paper { fill: #efe8d8; }
+      .crease { fill: #ec5a49; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <polygon class="crease" points="16,47 26,32.6 16,54" />
+  <polygon class="crease" points="36.3,34 41,24 38,34" />
+  <polygon class="crease" points="38,34 48,34 38,39" />
+  <polygon class="paper" points="16,10 26,10 26,32.6 16,47" />
+  <polygon class="paper" points="16,54 27,54 41,24 30,24" />
+  <polygon class="paper" points="41,24 48,34 38,34" />
+  <polygon class="paper" points="38,39 48,34 48,54 38,54" />
+</svg>
