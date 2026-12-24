@@ -67,7 +67,7 @@
     "@ui-sdk/web": "0.1.0-beta.17",
     "agents": "0.34.1",
     "diff": "9.0.0",
-    "hono": "4.13.22",
+    "hono": "4.13.26",
     "isomorphic-git": "1.44.19",
     "memfs": "4.80.1",
     "preact": "11.2.0",
